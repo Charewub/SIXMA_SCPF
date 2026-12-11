@@ -131,9 +131,9 @@ function question() {
  const q=Q[page],dim=D.find(d=>d.id===q.domain),answers=record.answers[q.id]||{};
  root.innerHTML='<div class="pagehead"><div><p class="eyebrow">TALENT ASSESSMENT</p><h1>ประเมินพฤติกรรม</h1><p class="muted">'+pathway(record.path)+' · '+esc(record.department)+'</p></div>'+button('home','← My Assessments')+'</div><section class="card"><div class="between"><span class="muted">Question '+(page+1)+' of 30 · '+esc(dim.name)+'</span><span class="pill">บันทึกข้อมูลแล้ว</span></div><div class="pbar"><span style="width:'+completed(record)/30*100+'%"></span></div><p class="muted progress-meta">'+esc(q.dimension)+' · '+esc(dim.desc)+'</p><h2 class="prompt">'+esc(q.text)+'</h2><p class="muted">โปรดให้คะแนนพนักงานทุกคนจากพฤติกรรมที่สังเกตได้จริง สามารถให้คะแนนเดียวกันหลายคนได้</p><details class="progress-meta"><summary>แนวทางหลักฐานสำหรับ '+(record.path==='manager'?'Manager':'Director')+' Role</summary><p>'+esc(dim.lens[record.path])+'</p></details>'+
  record.people.map(p=>'<div class="rating"><b>'+esc(p.name)+'</b><div class="choices">'+[
- [3,'ทำได้โดดเด่นสม่ำเสมอ เหนือความคาดหวัง'],
+ [1,'ทำได้อยู่บ่อยๆ แต่ยังต้องระมัดระวัง หรือมีข้อผิดพลาดบ้าง'],
  [2,'ทำเป็นประจำ ตรงตามมาตรฐานและความคาดหวัง'],
- [1,'ทำได้อยู่บ่อยๆ แต่ยังต้องระมัดระวัง หรือมีข้อผิดพลาดบ้าง']
+ [3,'ทำได้โดดเด่นสม่ำเสมอ เหนือความคาดหวัง']
  ].map(([v,t])=>'<button type="button" class="choice '+(answers[p.id]===v?'sel':'')+'" data-rate="'+p.id+'" data-v="'+v+'" aria-pressed="'+(answers[p.id]===v)+'">'+t+'</button>').join('')+'</div></div>').join('')+
  '<p class="muted">ตอบแล้ว '+record.people.filter(p=>[1,2,3].includes(answers[p.id])).length+' / '+record.people.length+' คน ในข้อนี้ · รวม '+completed(record)+' / 30 ข้อ</p><div class="actions">'+(page?button('prev','← ก่อนหน้า'):'')+button('home','บันทึกและออก')+button(page===29?'finish':'next',page===29?'ยืนยันและบันทึกผล':'ข้อถัดไป →')+'</div></section>';
 }
@@ -151,3 +151,4 @@ root.addEventListener('change', event => {
 });
 
 document.querySelector('#portalSignOut').addEventListener('click',()=>run(()=>signOut(auth)));
+
