@@ -172,7 +172,8 @@ async function openPortalModule(module) {
     return;
   }
   if(module.url) {
-    window.location.assign(module.url);
+    if(module.openInNewTab) window.open(module.url, '_blank', 'noopener,noreferrer');
+    else window.location.assign(module.url);
     return;
   }
   message('Talent Compass จะเชื่อมปลายทางในขั้นตอนถัดไป',true);
@@ -519,3 +520,4 @@ document.addEventListener('pointerdown',event=>{
 $('confirmCancel').addEventListener('click',()=>$('confirmDialog').close('cancel'));
 $('confirmAccept').addEventListener('click',()=>$('confirmDialog').close('confirm'));
 boot();
+
