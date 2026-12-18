@@ -4,3 +4,16 @@
 #chart-mode[hidden]{display:none}
 #chart-mode button[aria-pressed=true]{background:#17365d;color:white}
 #score-table{overflow-x:auto}
+.edit-column{width:64px;text-align:center;white-space:nowrap}
+.edit-button{display:inline-flex;align-items:center;justify-content:center;padding:8px;background:#eef2f8;color:var(--navy);border-radius:8px}
+.edit-button:hover:not(:disabled){background:#dfe8f5}
+#correction-dialog{width:min(560px,95vw)}
+.correction-person{background:#eef2f8;border-radius:10px;padding:12px 15px;margin:0 0 18px;overflow-wrap:anywhere}
+#correction-form{display:grid;gap:15px}
+#correction-form label{display:grid;gap:6px;font-weight:500}
+#correction-form select{margin:0}
+.correction-note{background:#fff5e5;color:#81561c;padding:12px;border-radius:9px;font-size:13px}
+#correction-form .correction-confirm{display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:400}
+.correction-confirm input{flex:none;margin-top:3px}
+#correction-error{margin:0;color:#b80020;font-size:14px}
+.correction-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
